@@ -6,7 +6,7 @@ const require = createRequire(import.meta.url);
 const helper = require.resolve('svg-to-ts/src/lib/helpers/regex-helpers.js');
 const glob = createRequire(helper)('glob');
 if (typeof glob.glob !== 'function' || typeof glob.globSync !== 'function') {
-  throw new Error('svg-to-ts requires the glob 14 override for the compatibility patch.');
+  throw new TypeError('svg-to-ts requires the glob 14 override for the compatibility patch.');
 }
 const original = 'const getFilesFromRegex = util.promisify(glob_1.Glob);';
 const replacement = `const getFilesFromRegex = async (pattern, options) => {
