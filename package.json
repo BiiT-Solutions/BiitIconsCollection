@@ -1,19 +1,29 @@
 {
   "name": "@biit-solutions/biit-icons-collection",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "author": "BiiT Sourcing Solutions",
   "type": "module",
+  "main": "./index.mjs",
+  "module": "./index.mjs",
+  "types": "./index.d.ts",
   "sideEffects": false,
   "license": "AGPLv3",
   "scripts": {
     "clean": "npx rimraf dist",
     "dev": "npm run clean && npm run transform-icons && vite",
     "build": "npm run clean && npm run build:lib && vite build && npm run copy-library-assets",
+    "test": "npm run build && node --test tests/*.test.mjs",
     "build:lib": "npm run transform-icons",
     "preview": "npm run build && vite preview",
     "transform-icons": "svg-to-ts-files",
-    "copy-library-assets": "node -e \"const fs=require('node:fs'); fs.mkdirSync('dist/icons',{recursive:true}); fs.copyFileSync('package.json','dist/icons/package.json'); fs.copyFileSync('README.md','dist/icons/README.md');\"",
+    "copy-library-assets": "node scripts/copy-library-assets.mjs",
     "auto-publish": "npm run build && npm publish --access=public dist/icons/"
+  },
+  "overrides": {
+    "css-what": "^8.1.0",
+    "rimraf": {
+      "minimatch": "^11.0.10"
+    }
   },
   "devDependencies": {
     "rimraf": "^6.1.3",

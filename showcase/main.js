@@ -13,7 +13,7 @@ function buildSVGElement(icon) {
     div.innerHTML = icon.data;
     return (
         div.querySelector('svg') ||
-        this.document.createElementNS('http://www.w3.org/2000/svg', 'path')
+        document.createElementNS('http://www.w3.org/2000/svg', 'svg')
     );
 }
 
@@ -41,8 +41,9 @@ function buildTitle(iconSet) {
 }
 
 const searchField = document.querySelector('input');
-searchField.addEventListener('keyup', function (event) {
-    const newIconSet = completeIconSet.filter(icon => icon.name.includes(searchField.value));
+searchField.addEventListener('input', function () {
+    const query = searchField.value.trim().toLowerCase();
+    const newIconSet = completeIconSet.filter(icon => icon.name.toLowerCase().includes(query));
     buildIconList(newIconSet);
 });
 

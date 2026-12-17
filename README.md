@@ -2,11 +2,12 @@
 
 This project helps to integrate BiiT icons into your projects.
 
-Dependencies:
+Install the published package with `npm install @biit-solutions/biit-icons-collection`.
+For development, use `npm ci` to install the locked dependencies.
 
+```js
+import {completeIconSet} from '@biit-solutions/biit-icons-collection';
 ```
- npm install svg-to-ts
-``` 
 
 ## Add or remove icons
 
@@ -32,6 +33,9 @@ You will se a landing page containing all the icons processed. A search box is a
 
 Use `npm run build` to compile the project. ./dist directory will be created.
 
+Run `npm test` to build and verify the generated catalog, package entry point,
+licenses and search behavior.
+
 ## Publishing
 
 To publish the dist folder run `npm publish ./dist/icons`
@@ -40,7 +44,7 @@ A script facility has been added to make publishing easy. Whether running `npm r
 
 ## Dependencies:
 
-`vito:` It's a web server to show the landing page. Configuration is located on ./vite.config.js
+`vite:` It's a web server to show the landing page. Configuration is located on ./vite.config.js
 
 `svg-to-ts:` Process SVG files and creates TypeScript files to be used on Angular projects. Configuration file is located on: ./.svg-to-tsrc
 
@@ -48,3 +52,9 @@ A script facility has been added to make publishing easy. Whether running `npm r
 [SVG-TO-TS project](https://github.com/kreuzerk/svg-to-ts)
 
 [How to build your own tree shakable SVG icons library in less than 30 minutes!](https://kevinkreuzer.medium.com/how-to-build-your-own-tree-shakable-svg-icons-library-in-less-than-30-minutes-9f7a4a324d29)
+
+The development-only `svg-to-ts` dependency currently uses `glob` 7, which is
+reported by npm audit for absolute ignore patterns combined with brace-containing
+working directories. This project's generator passes only `nodir: true` and does
+not use ignore patterns. A forced major override is incompatible with the
+generator's API; upgrade the generator when a compatible fix is available.
