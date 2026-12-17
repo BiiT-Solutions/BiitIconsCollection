@@ -11,5 +11,17 @@
     "exportCompleteIconSet": true,
     "optimizeForLazyLoading": true,
     "modelFileName": "biit-icon.model",
-    "compileSources": true
+    "compileSources": true,
+    "svgoConfig": {
+      "plugins": [
+        {
+          "name": "preset-default",
+          "params": {
+            "overrides": {
+              "removeViewBox": false
+            }
+          }
+        }
+      ]
+    }
 }
