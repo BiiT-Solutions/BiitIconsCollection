@@ -15,12 +15,15 @@
     "test": "npm run build && node --test tests/*.test.mjs",
     "build:lib": "npm run transform-icons",
     "preview": "npm run build && vite preview",
-    "transform-icons": "svg-to-ts-files",
+    "transform-icons": "node scripts/patch-svg-to-ts.mjs && svg-to-ts-files",
     "copy-library-assets": "node scripts/copy-library-assets.mjs",
     "auto-publish": "npm run build && npm publish --access=public dist/icons/"
   },
   "overrides": {
     "css-what": "^8.1.0",
+    "svg-to-ts": {
+      "glob": "^14.0.6"
+    },
     "rimraf": {
       "minimatch": "^11.0.10"
     }
