@@ -2,10 +2,13 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {mkdtemp, readFile, readdir, rm, symlink, mkdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
+import {createRequire} from 'node:module';
 import path from 'node:path';
 import test from 'node:test';
 import vm from 'node:vm';
 import {completeIconSet} from '../dist/icons/index.mjs';
+
+const require = createRequire(import.meta.url);
 
 async function svgFiles(directory) {
   const entries = await readdir(directory, {withFileTypes: true});
@@ -26,6 +29,17 @@ test('every source SVG has a unique, usable generated icon', async () => {
     assert.match(icon.data, /\bviewBox\s*=/i, icon.name);
     assert.doesNotMatch(icon.data, /<\s*(script|foreignObject)\b|\son\w+\s*=/i, icon.name);
   }
+});
+
+test('glob adapter preserves sorted, relative paths and can be applied repeatedly', async () => {
+  const patch = path.resolve('scripts/patch-svg-to-ts.mjs');
+  execFileSync(process.execPath, [patch]);
+  execFileSync(process.execPath, [patch]);
+  const helper = require('svg-to-ts/src/lib/helpers/regex-helpers.js');
+  const files = await helper.getFilePathsFromRegex(['./icons/**/*.svg']);
+  assert.equal(files.length, completeIconSet.length);
+  assert.ok(files.every(file => file.startsWith('./icons/')));
+  assert.deepEqual(files, [...files].sort());
 });
 
 test('published package imports by name and includes its licenses', async () => {

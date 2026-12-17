@@ -53,8 +53,9 @@ A script facility has been added to make publishing easy. Whether running `npm r
 
 [How to build your own tree shakable SVG icons library in less than 30 minutes!](https://kevinkreuzer.medium.com/how-to-build-your-own-tree-shakable-svg-icons-library-in-less-than-30-minutes-9f7a4a324d29)
 
-The development-only `svg-to-ts` dependency currently uses `glob` 7, which is
-reported by npm audit for absolute ignore patterns combined with brace-containing
-working directories. This project's generator passes only `nodir: true` and does
-not use ignore patterns. A forced major override is incompatible with the
-generator's API; upgrade the generator when a compatible fix is available.
+`svg-to-ts` 12 depends on the obsolete `glob` 7 callback API. Until upstream
+supports a newer version, an npm override installs `glob` 14 and
+`scripts/patch-svg-to-ts.mjs` adapts its file-discovery call before generation.
+The adapter preserves the former sorted order and relative path prefixes, is
+idempotent, and fails explicitly if the upstream helper changes. Reassess and
+remove the patch and override when upgrading to a compatible `svg-to-ts`.
